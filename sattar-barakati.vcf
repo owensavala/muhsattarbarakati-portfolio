@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Barakati;Muh. Sattar;;;
+FN:Muh. Sattar Barakati (Owen)
+ORG:MSB Computer & Network Solutions
+TITLE:Full-Stack Web Developer & Field Network Engineer
+TEL;TYPE=CELL,VOICE:+6285218403629
+EMAIL;TYPE=PREF,INTERNET:sattarbarakati@gmail.com
+URL:https://www.muhsattarbarakati.my.id
+ADR;TYPE=WORK:;;Kalumata;Kota Ternate;Maluku Utara;;Indonesia
+NOTE:Web Development (Laravel, React, Next.js), MikroTik PCC, Starlink Satcom, & IT Field Support.
+END:VCARD

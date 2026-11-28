@@ -41,7 +41,7 @@
         })();
     </script>
 
-    <!-- Schema.org JSON-LD (Google Rich Knowledge Graph) -->
+    <!-- Schema.org JSON-LD -->
         <script type="application/ld+json">
     {
     "@context": "https://schema.org",
@@ -101,40 +101,6 @@
                 "Subaim",
                 "Maluku Utara"
             ],
-            "hasOfferCatalog": {
-                "@type": "OfferCatalog",
-                "name": "Layanan IT & Servis MSB",
-                "itemListElement": [
-                    {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
-                            "name": "Servis Laptop, PC & Printer Panggilan Ternate"
-                        }
-                    },
-                    {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
-                            "name": "Instalasi Internet Satelit Starlink & Voucher Hotspot Kepulauan"
-                        }
-                    },
-                    {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
-                            "name": "Konfigurasi MikroTik Load Balancing & Jaringan Ujian Sekolah"
-                        }
-                    },
-                    {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
-                            "name": "Pengembangan Sistem Informasi Web & SaaS Berbasis Laravel"
-                        }
-                    }
-                ]
-            },
             "founder": {
                 "@id": "https://www.muhsattarbarakati.my.id/#person"
             }
@@ -143,17 +109,14 @@
 }
     </script>
 
-    <!-- Editorial Serif (Fraunces) + Clean Sans (Plus Jakarta Sans) + Mono (JetBrains Mono) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Compiled Tailwind v4 + Bundled Alpine.js & Tree-shaken Lucide Icons via Vite -->
-    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DfyExja1.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-Dp2Hm455.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DfyExja1.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-Dp2Hm455.js"></script></head>
+    <!-- Compiled Tailwind v4 + Self-Hosted @fontsource Fonts + GSAP + Alpine.js via Vite -->
+    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-BV9s8MTI.css" /><link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-ByQ47d9-.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-BV9s8MTI.css" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-ByQ47d9-.js"></script></head>
 <body
     x-data="{
         currentTheme: localStorage.getItem('msb_theme') || 'cream-mocha',
         mobileMenuOpen: false,
+        cmdOpen: false,
+        cmdQuery: '',
         isScrolled: false,
         showScrollTop: false,
         scrollProgress: 0,
@@ -172,6 +135,15 @@
                 apply();
             }
         },
+        openCmd() {
+            this.cmdOpen = true;
+            this.cmdQuery = '';
+            this.mobileMenuOpen = false;
+            this.$nextTick(() => {
+                if (this.$refs.cmdInput) this.$refs.cmdInput.focus();
+                if (window.renderIcons) window.renderIcons();
+            });
+        },
         copyEmail() {
             if (navigator.clipboard) {
                 navigator.clipboard.writeText('sattarbarakati@gmail.com');
@@ -189,7 +161,8 @@
         }
     }"
     @scroll.window.passive="onScroll()"
-    @keydown.escape.window="mobileMenuOpen = false"
+    @keydown.escape.window="mobileMenuOpen = false; cmdOpen = false"
+    @keydown.window="if (($event.ctrlKey || $event.metaKey) && $event.key.toLowerCase() === 'k') { $event.preventDefault(); cmdOpen ? (cmdOpen = false) : openCmd(); }"
     class="antialiased selection:bg-theme-accent selection:text-white min-h-screen flex flex-col justify-between"
     style="background-color: var(--bg-page); color: var(--text-primary);">
 
@@ -200,6 +173,11 @@
 
     <!-- Subtle Editorial Paper / Metal Grain Overlay -->
     <div class="editorial-grain" aria-hidden="true"></div>
+
+    <!-- Contextual Pointer Cursor Pill (Desktop Fine Pointer Only) -->
+    <div id="contextual-cursor-pill" class="cursor-pill" aria-hidden="true">
+        <span id="contextual-cursor-text">Lihat ↗</span>
+    </div>
 
     <!-- Top Reading Progress Bar -->
     <div class="fixed top-0 left-0 right-0 h-[2.5px] z-[70] pointer-events-none no-print" aria-hidden="true">
@@ -223,24 +201,35 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation Links (Clean Architectural Pill) -->
+                <!-- Desktop Navigation Links -->
                 <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-theme-card/60 border border-theme-border text-[13px] font-semibold">
-                    <a href="https://www.muhsattarbarakati.my.id" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap btn-tactile text-theme-muted hover:text-theme-text">
+                    <a href="https://www.muhsattarbarakati.my.id" class="px-3 py-1.5 rounded-lg whitespace-nowrap btn-tactile text-theme-muted hover:text-theme-text">
                         Beranda
                     </a>
-                    <a href="https://www.muhsattarbarakati.my.id#layanan" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap text-theme-muted hover:text-theme-text btn-tactile">
+                    <a href="https://www.muhsattarbarakati.my.id#layanan" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-theme-muted hover:text-theme-text btn-tactile">
                         Layanan
                     </a>
-                    <a href="https://www.muhsattarbarakati.my.id#proyek" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap text-theme-muted hover:text-theme-text btn-tactile">
+                    <a href="https://www.muhsattarbarakati.my.id#proyek" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-theme-muted hover:text-theme-text btn-tactile">
                         Proyek
                     </a>
-                    <a href="https://www.muhsattarbarakati.my.id/about" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap btn-tactile text-theme-muted hover:text-theme-text">
+                    <a href="https://www.muhsattarbarakati.my.id/about" class="px-3 py-1.5 rounded-lg whitespace-nowrap btn-tactile text-theme-muted hover:text-theme-text">
                         Tentang &amp; CV
                     </a>
                 </nav>
 
-                <!-- Right Controls: Compact 2-Segment Theme Toggle, CTA, & Mobile Menu -->
-                <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Right Controls: Ctrl+K, 2-Segment Theme Toggle, CTA, & Mobile Menu -->
+                <div class="flex items-center gap-2">
+                    <!-- Quick Command Palette Button -->
+                    <button
+                        type="button"
+                        @click="openCmd()"
+                        aria-label="Buka Command Palette (Ctrl+K)"
+                        title="Cari Cepat Proyek & Aksi (Ctrl+K)"
+                        class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-theme-border bg-theme-inner hover:bg-theme-card text-theme-muted hover:text-theme-text text-[11px] font-mono font-semibold btn-tactile min-h-[40px] cursor-pointer">
+                        <i data-lucide="command" class="w-3.5 h-3.5 text-theme-accent"></i>
+                        <span>K</span>
+                    </button>
+
                     <!-- 2-Segment Sliding Theme Switcher (Mocha | Noir) -->
                     <button
                         type="button"
@@ -248,7 +237,6 @@
                         :aria-label="'Ganti tema ke ' + (currentTheme === 'cream-mocha' ? 'Noir Gold' : 'Cream Mocha')"
                         title="Ganti Tema Visual (Cream Mocha ↔ Noir Gold)"
                         class="relative inline-flex items-center p-1 rounded-xl border border-theme-border bg-theme-card/80 text-[11px] font-mono font-bold cursor-pointer btn-tactile min-h-[40px]">
-                        <!-- Sliding Active Thumb -->
                         <span
                             aria-hidden="true"
                             class="theme-segment-thumb absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-theme-inner border border-theme-border shadow-xs"
@@ -283,7 +271,7 @@
                 </div>
             </div>
 
-            <!-- Mobile/Tablet Collapsible Navigation Sheet (220ms --ease-drawer, origin top) -->
+            <!-- Mobile/Tablet Collapsible Navigation Sheet -->
             <nav
                 x-show="mobileMenuOpen"
                 x-cloak
@@ -301,19 +289,23 @@
                     <i data-lucide="arrow-right" class="w-4 h-4 text-theme-muted"></i>
                 </a>
                 <a href="https://www.muhsattarbarakati.my.id#layanan" @click="mobileMenuOpen = false" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-theme-text hover:bg-theme-inner/70 btn-tactile">
-                    <span>3 Pilar Layanan IT</span>
+                    <span>3 Pilar Layanan &amp; Peta Ekspedisi</span>
                     <i data-lucide="arrow-right" class="w-4 h-4 text-theme-muted"></i>
                 </a>
                 <a href="https://www.muhsattarbarakati.my.id/about" @click="mobileMenuOpen = false" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold btn-tactile text-theme-text hover:bg-theme-inner/70">
                     <span>Tentang &amp; CV (Bento Profile)</span>
                     <i data-lucide="arrow-right" class="w-4 h-4 text-theme-muted"></i>
                 </a>
+                <button type="button" @click="openCmd()" class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-theme-text hover:bg-theme-inner/70 btn-tactile cursor-pointer">
+                    <span>Pencarian Cepat Proyek</span>
+                    <i data-lucide="search" class="w-4 h-4 text-theme-accent"></i>
+                </button>
 
                 <div class="pt-2 mt-2 border-t border-theme-border grid grid-cols-2 gap-2">
-                    <button type="button" @click="copyEmail(); mobileMenuOpen = false" class="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl text-xs font-mono font-bold text-theme-text bg-theme-inner border border-theme-border btn-tactile cursor-pointer">
-                        <i data-lucide="mail" class="w-4 h-4 text-theme-accent"></i>
-                        <span>Salin Email</span>
-                    </button>
+                    <a href="https://www.muhsattarbarakati.my.id/sattar-barakati.vcf" download class="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl text-xs font-mono font-bold text-theme-text bg-theme-inner border border-theme-border btn-tactile">
+                        <i data-lucide="download" class="w-4 h-4 text-theme-accent"></i>
+                        <span>Simpan Kontak</span>
+                    </a>
                     <a href="https://wa.me/6285218403629?text=Halo%20Sattar%20(Owen),%20saya%20tertarik%20untuk%20diskusi%20proyek%20atau%20servis..." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-theme-accent font-bold text-xs shadow-sm btn-tactile">
                         <i data-lucide="message-square" class="w-4 h-4"></i>
                         <span>WhatsApp</span>
@@ -502,9 +494,10 @@
             <div>
                 <p class="font-display text-theme-text font-bold text-base">Muh. Sattar Barakati (Owen)</p>
                 <p class="text-theme-muted mt-1">Amasing Bukit Sere, 02 Juli 2002 • Kalumata, Kota Ternate</p>
-                <p class="text-theme-muted mt-0.5">
-                    Email: <button type="button" @click="copyEmail()" class="text-theme-accent hover:underline font-bold cursor-pointer">sattarbarakati@gmail.com</button>
-                    • WA: <span class="text-theme-accent font-bold tabular-nums">0852-1840-3629</span>
+                <p class="text-theme-muted mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span>Email: <button type="button" @click="copyEmail()" class="text-theme-accent hover:underline font-bold cursor-pointer">sattarbarakati@gmail.com</button></span>
+                    <span>• WA: <span class="text-theme-accent font-bold tabular-nums">0852-1840-3629</span></span>
+                    <span>• <a href="https://www.muhsattarbarakati.my.id/sattar-barakati.vcf" download class="text-theme-accent hover:underline font-bold">Simpan vCard (.vcf)</a></span>
                 </p>
             </div>
             <div class="flex items-center gap-6 text-sm">
@@ -514,6 +507,182 @@
             </div>
         </div>
     </footer>
+
+    <!-- Command Palette (Instant Open/Close on Ctrl+K per Emil Kowalski Keyboard Rule) -->
+    <div
+        x-show="cmdOpen"
+        x-cloak
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command Palette"
+        class="fixed inset-0 z-[90] flex items-start justify-center pt-[12vh] px-4 bg-black/60 backdrop-blur-xs no-print"
+        style="overscroll-behavior: contain;"
+        @click.self="cmdOpen = false">
+        <div class="w-full max-w-xl rounded-2xl bg-theme-card border border-theme-border shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-3 px-4 py-3.5 border-b border-theme-border bg-theme-inner">
+                <i data-lucide="search" class="w-4 h-4 text-theme-accent shrink-0"></i>
+                <input
+                    x-ref="cmdInput"
+                    x-model="cmdQuery"
+                    type="text"
+                    name="command_search"
+                    autocomplete="off"
+                    placeholder="Ketik nama proyek atau aksi (CV, vCard, Tema)…"
+                    class="w-full bg-transparent text-sm text-theme-text placeholder:text-theme-muted focus:outline-none">
+                <button type="button" @click="cmdOpen = false" class="px-2 py-1 rounded-md bg-theme-card border border-theme-border text-[10px] font-mono text-theme-muted cursor-pointer">ESC</button>
+            </div>
+
+            <div class="max-h-80 overflow-y-auto p-2 space-y-1">
+                <div class="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-theme-muted font-bold">Aksi Cepat</div>
+                <button type="button" @click="toggleTheme($event); cmdOpen = false" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner text-left cursor-pointer">
+                    <span class="flex items-center gap-2"><i data-lucide="sun" class="w-4 h-4 text-theme-accent"></i> Ganti Tema (Cream Mocha ↔ Noir Gold)</span>
+                    <span class="font-mono text-[10px] text-theme-muted">Theme</span>
+                </button>
+                <button type="button" @click="copyEmail(); cmdOpen = false" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner text-left cursor-pointer">
+                    <span class="flex items-center gap-2"><i data-lucide="copy" class="w-4 h-4 text-theme-accent"></i> Salin Email (sattarbarakati@gmail.com)</span>
+                    <span class="font-mono text-[10px] text-theme-muted">Clipboard</span>
+                </button>
+                <a href="https://www.muhsattarbarakati.my.id/sattar-barakati.vcf" download @click="cmdOpen = false" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="flex items-center gap-2"><i data-lucide="download" class="w-4 h-4 text-theme-accent"></i> Simpan Kontak ke HP (vCard .vcf)</span>
+                    <span class="font-mono text-[10px] text-theme-muted">vCard</span>
+                </a>
+                <a href="https://www.muhsattarbarakati.my.id/about" @click="cmdOpen = false" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-theme-accent"></i> Buka Profil Bento &amp; Cetak CV PDF</span>
+                    <span class="font-mono text-[10px] text-theme-muted">/about</span>
+                </a>
+
+                <div class="px-3 pt-3 pb-1 text-[10px] font-mono uppercase tracking-wider text-theme-muted font-bold">Proyek (16)</div>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/web-dinas-kebudayaan-kota-ternate"
+                    x-show="cmdQuery.trim() === '' || 'sistem informasi web \u0026 cms dinas kebudayaan kota ternate (kontrak rp 25 juta) dinas kebudayaan pemerintah kota ternate'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Sistem Informasi Web &amp; CMS Dinas Kebudayaan Kota Ternate (Kontrak Rp 25 Juta)</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/implementasi-pcc-mikrotik-mis-integral-hidayatullah"
+                    x-show="cmdQuery.trim() === '' || 'analisis kualitas jaringan internet \u0026 implementasi pcc mikrotik (50 client ujian) mis integral hidayatullah kota ternate (tempat kerja operator \u0026 riset skripsi)'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Analisis Kualitas Jaringan Internet &amp; Implementasi PCC MikroTik (50 Client Ujian)</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/starlink-voucher-wifi-bacan-kayoa-subaim"
+                    x-show="cmdQuery.trim() === '' || 'pemasangan starlink \u0026 sistem voucher wifi kepulauan (bacan, kayoa, subaim) sekolah, balai desa \u0026 warga komersial (kayoa, bacan, subaim)'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Pemasangan Starlink &amp; Sistem Voucher WiFi Kepulauan (Bacan, Kayoa, Subaim)</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/servis-panggilan-msb-rekondisi-lab"
+                    x-show="cmdQuery.trim() === '' || 'layanan servis panggilan msb \u0026 rekondisi massal lab sekolah smk pertanian modayama \u0026 klien panggilan harian ternate'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Layanan Servis Panggilan MSB &amp; Rekondisi Massal Lab Sekolah</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/portal-sekolah-pro"
+                    x-show="cmdQuery.trim() === '' || 'portal layanan terpadu sekolah \u0026 madrasah modern (portal sekolah pro) smp negeri 1 cerdas mandiri \/ portofolio pendidikan'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Portal Layanan Terpadu Sekolah &amp; Madrasah Modern (Portal Sekolah Pro)</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/smart-cbt-pro"
+                    x-show="cmdQuery.trim() === '' || 'smart cbt pro: platform ujian \u0026 asesmen digital sekolah simulasi ujian sekolah \u0026 madrasah digital'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Smart CBT Pro: Platform Ujian &amp; Asesmen Digital Sekolah</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/web-desa-laravel"
+                    x-show="cmdQuery.trim() === '' || 'sistem informasi desa \u0026 pelayanan publik modern berbasis laravel pemerintah desa kupal (halmahera selatan)'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Sistem Informasi Desa &amp; Pelayanan Publik Modern Berbasis Laravel</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/undangan-nikah-digital-interaktif"
+                    x-show="cmdQuery.trim() === '' || 'platform undangan nikah digital interaktif (the wedding of mira \u0026 yudi) klien pernikahan digital (mira \u0026 yudi)'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Platform Undangan Nikah Digital Interaktif (The Wedding of Mira &amp; Yudi)</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/laundry-management-system-pos"
+                    x-show="cmdQuery.trim() === '' || 'clean \u0026 fresh: sistem manajemen \u0026 kasir laundry pos real-time usaha jasa laundry \u0026 umkm'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Clean &amp; Fresh: Sistem Manajemen &amp; Kasir Laundry POS Real-Time</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/msb-hardware-diagnostic-tool"
+                    x-show="cmdQuery.trim() === '' || 'msb hardware diagnostic tool (titan edition) karya open source untuk teknisi lapangan'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">MSB Hardware Diagnostic Tool (Titan Edition)</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/amunisi-teknisi-lapangan"
+                    x-show="cmdQuery.trim() === '' || 'amunisi teknisi lapangan: all-in-one field engineering toolkit toolkit operasional servis msb'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Amunisi Teknisi Lapangan: All-in-One Field Engineering Toolkit</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/radar-loker-bot-gemini-ai"
+                    x-show="cmdQuery.trim() === '' || 'radar loker ai bot: autonomous scraper \u0026 gemini ai filter proyek r\u0026d otomasi ai'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Radar Loker AI Bot: Autonomous Scraper &amp; Gemini AI Filter</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/laboratorium-alnara-medica-surabaya"
+                    x-show="cmdQuery.trim() === '' || 'portal terintegrasi laboratorium alnara medica surabaya \u0026 mini-lis laboratorium klinis alnara medica surabaya (d-iii tlm)'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Portal Terintegrasi Laboratorium Alnara Medica Surabaya &amp; Mini-LIS</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/portal-ponpes-darussalam-bacan"
+                    x-show="cmdQuery.trim() === '' || 'portal resmi multi-unit \u0026 psb online pondok pesantren darussalam bacan pondok pesantren darussalam bacan (halmahera selatan)'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Portal Resmi Multi-Unit &amp; PSB Online Pondok Pesantren Darussalam Bacan</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/portal-kampus-unsan-bacan"
+                    x-show="cmdQuery.trim() === '' || 'portal resmi kampus universitas nurul hasan bacan (unsan) universitas nurul hasan (unsan) bacan, maluku utara'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">Portal Resmi Kampus Universitas Nurul Hasan Bacan (UNSAN)</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                                <a
+                    href="https://www.muhsattarbarakati.my.id/project/omnipdf-offline-suite-railway"
+                    x-show="cmdQuery.trim() === '' || 'omnipdf offline: 28 alat pengolahan pdf lengkap (100% client-side) produk utilitas publik open source (railway cloud)'.includes(cmdQuery.toLowerCase())"
+                    @click="cmdOpen = false"
+                    class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-theme-text hover:bg-theme-inner">
+                    <span class="truncate">OmniPDF Offline: 28 Alat Pengolahan PDF Lengkap (100% Client-Side)</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-theme-accent shrink-0"></i>
+                </a>
+                            </div>
+        </div>
+    </div>
 
     <!-- Floating Scroll-to-Top Button -->
     <button
