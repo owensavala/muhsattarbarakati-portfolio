@@ -149,7 +149,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Compiled Tailwind v4 + Bundled Alpine.js & Tree-shaken Lucide Icons via Vite -->
-    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DcQzz_MG.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-B2jZNSqt.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DcQzz_MG.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-B2jZNSqt.js"></script></head>
+    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-Cq_R1cRw.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-B2jZNSqt.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-Cq_R1cRw.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-B2jZNSqt.js"></script></head>
 <body
     x-data="{
         currentTheme: localStorage.getItem('msb_theme') || 'cream-mocha',
@@ -224,17 +224,17 @@
                 </a>
 
                 <!-- Desktop Navigation Links (Clean Architectural Pill) -->
-                <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-theme-card/60 border border-theme-border text-[13px] font-semibold">
-                    <a href="https://www.muhsattarbarakati.my.id" class="px-3.5 py-1.5 rounded-lg btn-tactile text-theme-muted hover:text-theme-text">
+                <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-theme-card/60 border border-theme-border text-[13px] font-semibold">
+                    <a href="https://www.muhsattarbarakati.my.id" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap btn-tactile text-theme-muted hover:text-theme-text">
                         Beranda
                     </a>
-                    <a href="https://www.muhsattarbarakati.my.id#layanan" class="px-3.5 py-1.5 rounded-lg text-theme-muted hover:text-theme-text btn-tactile">
+                    <a href="https://www.muhsattarbarakati.my.id#layanan" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap text-theme-muted hover:text-theme-text btn-tactile">
                         Layanan
                     </a>
-                    <a href="https://www.muhsattarbarakati.my.id#proyek" class="px-3.5 py-1.5 rounded-lg text-theme-muted hover:text-theme-text btn-tactile">
+                    <a href="https://www.muhsattarbarakati.my.id#proyek" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap text-theme-muted hover:text-theme-text btn-tactile">
                         Proyek
                     </a>
-                    <a href="https://www.muhsattarbarakati.my.id/about" class="px-3.5 py-1.5 rounded-lg btn-tactile bg-theme-inner text-theme-text shadow-xs font-bold">
+                    <a href="https://www.muhsattarbarakati.my.id/about" class="px-3.5 py-1.5 rounded-lg whitespace-nowrap btn-tactile bg-theme-inner text-theme-text shadow-xs font-bold">
                         Tentang &amp; CV
                     </a>
                 </nav>
@@ -270,20 +270,20 @@
                         <span>Diskusi</span>
                     </a>
 
-                    <!-- Mobile Menu Toggle (44x44px hit target) -->
+                    <!-- Mobile/Tablet Menu Toggle (44x44px hit target) -->
                     <button
                         type="button"
                         @click="mobileMenuOpen = !mobileMenuOpen"
                         :aria-expanded="mobileMenuOpen.toString()"
                         aria-label="Buka atau tutup menu navigasi"
-                        class="md:hidden w-11 h-11 rounded-xl border border-theme-border bg-theme-inner text-theme-text hover:text-theme-accent flex items-center justify-center btn-tactile cursor-pointer">
+                        class="lg:hidden w-11 h-11 rounded-xl border border-theme-border bg-theme-inner text-theme-text hover:text-theme-accent flex items-center justify-center btn-tactile cursor-pointer">
                         <span x-show="!mobileMenuOpen"><i data-lucide="menu" class="w-5 h-5"></i></span>
                         <span x-show="mobileMenuOpen" x-cloak><i data-lucide="x" class="w-5 h-5"></i></span>
                     </button>
                 </div>
             </div>
 
-            <!-- Mobile Collapsible Navigation Sheet (220ms --ease-drawer, origin top) -->
+            <!-- Mobile/Tablet Collapsible Navigation Sheet (220ms --ease-drawer, origin top) -->
             <nav
                 x-show="mobileMenuOpen"
                 x-cloak
@@ -295,7 +295,7 @@
                 x-transition:leave-end="opacity-0 scale-[0.97] -translate-y-1"
                 aria-label="Navigasi Mobile"
                 style="overscroll-behavior: contain;"
-                class="md:hidden border-t border-theme-border py-3 pb-4 space-y-1.5">
+                class="lg:hidden border-t border-theme-border py-3 pb-4 space-y-1.5">
                 <a href="https://www.muhsattarbarakati.my.id" @click="mobileMenuOpen = false" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold btn-tactile text-theme-text hover:bg-theme-inner/70">
                     <span>Beranda &amp; Katalog Proyek</span>
                     <i data-lucide="arrow-right" class="w-4 h-4 text-theme-muted"></i>
