@@ -149,7 +149,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Compiled Tailwind v4 + Bundled Alpine.js & Tree-shaken Lucide Icons via Vite -->
-    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-Cq_R1cRw.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-B2jZNSqt.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-Cq_R1cRw.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-B2jZNSqt.js"></script></head>
+    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DfyExja1.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-Dp2Hm455.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DfyExja1.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-Dp2Hm455.js"></script></head>
 <body
     x-data="{
         currentTheme: localStorage.getItem('msb_theme') || 'cream-mocha',
@@ -341,9 +341,13 @@
     }
 }" class="space-y-16">
 
-    <!-- HERO SECTION: 2-Column Editorial Layout with Portrait & Executive CTAs -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16 pb-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <!-- HERO SECTION: 2-Column Editorial Layout with Parallax Depth -->
+    <section id="hero-section" class="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16 pb-4">
+        <!-- Decorative Parallax Ambient Orbs (Background Layer Only) -->
+        <div class="parallax-bg-orb pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-20 blur-3xl" style="background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%); will-change: transform;" aria-hidden="true"></div>
+        <div class="parallax-bg-orb pointer-events-none absolute -bottom-16 -left-24 w-72 h-72 rounded-full opacity-15 blur-3xl" style="background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%); will-change: transform;" aria-hidden="true"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
             <!-- Left Column: Editorial Headline & CTAs -->
             <div class="lg:col-span-7 space-y-6 reveal is-visible">
@@ -408,8 +412,8 @@
                 </div>
             </div>
 
-            <!-- Right Column: Framed Editorial Portrait (Foto #1) with 3D Interactive Tilt -->
-            <div class="lg:col-span-5 hero-animate hero-delay-2">
+            <!-- Right Column: Framed Editorial Portrait (Foto #1) with 3D Tilt & Parallax Depth -->
+            <div class="lg:col-span-5 hero-animate hero-delay-2 parallax-portrait" style="will-change: transform;">
                 <div class="bento-card portrait-tilt rounded-3xl p-4 sm:p-5 relative overflow-hidden">
                     <div class="relative rounded-2xl overflow-hidden aspect-[4/4.3] bg-theme-inner border border-theme-border">
                         <img
@@ -491,37 +495,260 @@
         </div>
     </section>
 
-    <!-- 3 PILAR LAYANAN / KOMPETENSI INTI -->
-    <section id="layanan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bento-card rounded-2xl p-6 space-y-3 hover:-translate-y-1">
-                <div class="w-10 h-10 rounded-xl bg-theme-inner border border-theme-border flex items-center justify-center text-theme-accent">
-                    <i data-lucide="code-2" class="w-5 h-5"></i>
-                </div>
-                <h2 class="font-display text-xl font-bold text-theme-text">Full-Stack Web &amp; SaaS</h2>
-                <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
-                    Merancang portal dinas, sistem akademik sekolah/kampus, aplikasi klinis, hingga SaaS UMKM dengan Laravel, React/Next.js, Tailwind CSS, Vercel, &amp; Railway.
+    <!-- PINNED SECTION: Sticky Left Narrative + Scrolling 3 Pillars -->
+    <section id="layanan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Pinned Left Column (Desktop >= 1024px) -->
+            <div class="lg:col-span-5 pinned-layanan-left space-y-5">
+                <span class="text-xs font-mono text-theme-accent uppercase tracking-widest block font-bold">
+                    ARSITEKTUR &amp; KOMPETENSI INTI
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-theme-text leading-tight">
+                    Dari Kabel Fisik hingga <span class="italic text-theme-accent">Sistem Cloud</span>.
+                </h2>
+                <p class="text-sm sm:text-base text-theme-muted leading-relaxed">
+                    Setiap proyek dikerjakan dengan pendekatan end-to-end: memahami kondisi lapangan di kepulauan, merancang jaringan yang stabil, hingga membangun software modern yang cepat diakses.
                 </p>
+
+                <!-- Live Pinned Progress Indicator -->
+                <div class="p-4 rounded-2xl bg-theme-card border border-theme-border space-y-2.5">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-theme-muted">Pilar Keahlian Aktif</span>
+                        <span id="pillar-step-counter" class="text-theme-accent font-bold tabular-nums">01 / 03</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-theme-inner overflow-hidden border border-theme-border">
+                        <div id="pillar-step-bar" class="h-full bg-theme-accent origin-left transition-transform duration-200" style="transform: scaleX(0.33);"></div>
+                    </div>
+                </div>
             </div>
 
-            <div class="bento-card rounded-2xl p-6 space-y-3 hover:-translate-y-1 reveal-delay-1">
-                <div class="w-10 h-10 rounded-xl bg-theme-inner border border-theme-border flex items-center justify-center text-theme-accent">
-                    <i data-lucide="server" class="w-5 h-5"></i>
+            <!-- Scrolling Right Column: 3 Detailed Pillar Cards -->
+            <div class="lg:col-span-7 pinned-layanan-right space-y-6">
+                <div class="bento-card pillar-step-card rounded-3xl p-7 sm:p-8 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-xl bg-theme-inner border border-theme-border flex items-center justify-center text-theme-accent">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-mono text-xs font-bold text-theme-muted tabular-nums">01 / WEB &amp; SAAS</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-theme-text">Full-Stack Web &amp; SaaS</h3>
+                    <p class="text-sm text-theme-muted leading-relaxed">
+                        Merancang portal resmi instansi pemerintah, sistem akademik sekolah/kampus, portal laboratorium klinis, hingga SaaS kasir UMKM dengan Laravel, React/Next.js, Tailwind CSS, Vercel, &amp; Railway.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-theme-inner border border-theme-border text-[11px] font-mono text-theme-text">Laravel 12</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-theme-inner border border-theme-border text-[11px] font-mono text-theme-text">React / Next.js</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-theme-inner border border-theme-border text-[11px] font-mono text-theme-text">Vercel &amp; Railway</span>
+                    </div>
                 </div>
-                <h2 class="font-display text-xl font-bold text-theme-text">Network, MikroTik &amp; Starlink</h2>
-                <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
-                    Konfigurasi Load Balancing PCC multi-ISP untuk 50+ client ujian, failover otomatis, sistem voucher hotspot desa, dan instalasi Starlink lintas pulau 3T.
-                </p>
+
+                <div class="bento-card pillar-step-card rounded-3xl p-7 sm:p-8 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-xl bg-theme-inner border border-theme-border flex items-center justify-center text-theme-accent">
+                            <i data-lucide="server" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-mono text-xs font-bold text-theme-muted tabular-nums">02 / JARINGAN</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-theme-text">Network, MikroTik &amp; Starlink</h3>
+                    <p class="text-sm text-theme-muted leading-relaxed">
+                        Konfigurasi Load Balancing PCC multi-ISP untuk 50+ laptop ujian serentak tanpa bottleneck, failover otomatis, sistem voucher hotspot desa, serta ekspedisi instalasi Starlink lintas pulau 3T (Bacan, Kayoa, Subaim).
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-theme-inner border border-theme-border text-[11px] font-mono text-theme-text">MikroTik PCC</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-theme-inner border border-theme-border text-[11px] font-mono text-theme-text">Starlink Satcom</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-theme-inner border border-theme-border text-[11px] font-mono text-theme-text">Hotspot Voucher</span>
+                    </div>
+                </div>
+
+                <div class="bento-card pillar-step-card rounded-3xl p-7 sm:p-8 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-xl bg-theme-inner border border-theme-border flex items-center justify-center text-theme-accent">
+                            <i data-lucide="wrench" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-mono text-xs font-bold text-theme-muted tabular-nums">03 / HARDWARE &amp; AI</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-theme-text">Hardware, Lab ANBK &amp; AI Tools</h3>
+                    <p class="text-sm text-theme-muted leading-relaxed">
+                        Servis panggilan harian laptop/PC/printer sejak Semester 5, rekondisi massal lab komputer sekolah, pengembangan utilitas diagnostik hardware Python WMI, hingga otomasi bot pencari loker berbasis Google Gemini AI.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-theme-inner border border-theme-border text-[11px] font-mono text-theme-text">Lab ANBK</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-theme-inner border border-theme-border text-[11px] font-mono text-theme-text">Python WMI</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-theme-inner border border-theme-border text-[11px] font-mono text-theme-text">Gemini AI Bot</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORIZONTAL SCROLL SHOWCASE: Pinned Horizontal Flagship Reel -->
+    <section id="horizontal-showcase" class="py-8 overflow-hidden border-y border-theme-border bg-theme-card/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-mono text-theme-accent uppercase tracking-widest block font-bold">
+                        SOROTAN PROYEK PILIHAN • HORIZONTAL REEL
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-theme-text mt-1">
+                        5 Karya Terbaik Lintas Disiplin
+                    </h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-[11px] font-mono text-theme-muted hidden lg:inline">Scroll ke bawah untuk menggeser →</span>
+                    <div class="w-28 h-1.5 rounded-full bg-theme-inner border border-theme-border overflow-hidden">
+                        <div id="horizontal-progress-bar" class="h-full bg-theme-accent origin-left" style="transform: scaleX(0.15);"></div>
+                    </div>
+                </div>
             </div>
 
-            <div class="bento-card rounded-2xl p-6 space-y-3 hover:-translate-y-1 reveal-delay-2">
-                <div class="w-10 h-10 rounded-xl bg-theme-inner border border-theme-border flex items-center justify-center text-theme-accent">
-                    <i data-lucide="wrench" class="w-5 h-5"></i>
-                </div>
-                <h2 class="font-display text-xl font-bold text-theme-text">Hardware, Lab ANBK &amp; AI Tools</h2>
-                <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
-                    Servis panggilan harian laptop/PC/printer, rekondisi lab komputer sekolah, utilitas diagnostik Python WMI, hingga otomasi bot berbasis Google Gemini AI.
-                </p>
+            <div id="horizontal-viewport" class="overflow-x-auto lg:overflow-hidden pb-3 lg:pb-0 snap-x snap-mandatory lg:snap-none">
+                <div class="horizontal-track flex gap-6 w-max" style="will-change: transform;">
+                                        <a href="https://www.muhsattarbarakati.my.id/project/web-dinas-kebudayaan-kota-ternate" class="bento-card rounded-3xl overflow-hidden w-[82vw] sm:w-[420px] lg:w-[460px] shrink-0 snap-start group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-theme-inner overflow-hidden border-b border-theme-border">
+                                <img
+                                    src="https://www.muhsattarbarakati.my.id/images/mockup-web-dinas-real.webp"
+                                    alt="Sistem Informasi Web &amp; CMS Dinas Kebudayaan Kota Ternate (Kontrak Rp 25 Juta)"
+                                    width="1200"
+                                    height="675"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-theme-card/95 border border-theme-border font-mono text-[11px] font-bold text-theme-accent tabular-nums">
+                                    01 • Web Development &amp; SaaS
+                                </div>
+                            </div>
+                            <div class="p-6 space-y-2">
+                                <h3 class="font-display text-xl font-bold text-theme-text group-hover:text-theme-accent transition-colors line-clamp-2">
+                                    Sistem Informasi Web &amp; CMS Dinas Kebudayaan Kota Ternate (Kontrak Rp 25 Juta)
+                                </h3>
+                                <p class="text-xs sm:text-sm text-theme-muted line-clamp-2 leading-relaxed">
+                                    Milestone besar di Semester 7: Membangun portal resmi dan CMS admin mandiri untuk Dinas Kebudayaan Kota Ternate selama 5 bulan pengerjaan dengan koding manual murni sebelum era otomatisasi AI.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 flex items-center justify-between text-xs font-mono font-bold text-theme-accent">
+                            <span>Buka Studi Kasus</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                                        <a href="https://www.muhsattarbarakati.my.id/project/implementasi-pcc-mikrotik-mis-integral-hidayatullah" class="bento-card rounded-3xl overflow-hidden w-[82vw] sm:w-[420px] lg:w-[460px] shrink-0 snap-start group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-theme-inner overflow-hidden border-b border-theme-border">
+                                <img
+                                    src="https://www.muhsattarbarakati.my.id/images/mockup-mikrotik-pcc.webp"
+                                    alt="Analisis Kualitas Jaringan Internet &amp; Implementasi PCC MikroTik (50 Client Ujian)"
+                                    width="1200"
+                                    height="675"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-theme-card/95 border border-theme-border font-mono text-[11px] font-bold text-theme-accent tabular-nums">
+                                    02 • Network &amp; Starlink Antar-Pulau
+                                </div>
+                            </div>
+                            <div class="p-6 space-y-2">
+                                <h3 class="font-display text-xl font-bold text-theme-text group-hover:text-theme-accent transition-colors line-clamp-2">
+                                    Analisis Kualitas Jaringan Internet &amp; Implementasi PCC MikroTik (50 Client Ujian)
+                                </h3>
+                                <p class="text-xs sm:text-sm text-theme-muted line-clamp-2 leading-relaxed">
+                                    Implementasi rekayasa jaringan berbasis MikroTik saat menjabat operator di MIS Integral Hidayatullah Kota Ternate, mengeliminasi bottleneck hingga sanggup melayani 50 laptop client ujian serentak tanpa gangguan.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 flex items-center justify-between text-xs font-mono font-bold text-theme-accent">
+                            <span>Buka Studi Kasus</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                                        <a href="https://www.muhsattarbarakati.my.id/project/starlink-voucher-wifi-bacan-kayoa-subaim" class="bento-card rounded-3xl overflow-hidden w-[82vw] sm:w-[420px] lg:w-[460px] shrink-0 snap-start group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-theme-inner overflow-hidden border-b border-theme-border">
+                                <img
+                                    src="https://www.muhsattarbarakati.my.id/images/mockup-starlink-island.webp"
+                                    alt="Pemasangan Starlink &amp; Sistem Voucher WiFi Kepulauan (Bacan, Kayoa, Subaim)"
+                                    width="1200"
+                                    height="675"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-theme-card/95 border border-theme-border font-mono text-[11px] font-bold text-theme-accent tabular-nums">
+                                    03 • Network &amp; Starlink Antar-Pulau
+                                </div>
+                            </div>
+                            <div class="p-6 space-y-2">
+                                <h3 class="font-display text-xl font-bold text-theme-text group-hover:text-theme-accent transition-colors line-clamp-2">
+                                    Pemasangan Starlink &amp; Sistem Voucher WiFi Kepulauan (Bacan, Kayoa, Subaim)
+                                </h3>
+                                <p class="text-xs sm:text-sm text-theme-muted line-clamp-2 leading-relaxed">
+                                    Penugasan lintas laut dari Ternate ke Bacan, kepulauan Kayoa (Pulau Siko, Pulau Gafi), hingga Subaim untuk instalasi internet satelit Starlink dan sistem billing hotspot voucher MikroTik.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 flex items-center justify-between text-xs font-mono font-bold text-theme-accent">
+                            <span>Buka Studi Kasus</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                                        <a href="https://www.muhsattarbarakati.my.id/project/laboratorium-alnara-medica-surabaya" class="bento-card rounded-3xl overflow-hidden w-[82vw] sm:w-[420px] lg:w-[460px] shrink-0 snap-start group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-theme-inner overflow-hidden border-b border-theme-border">
+                                <img
+                                    src="https://www.muhsattarbarakati.my.id/images/mockup-alnara-medica.webp"
+                                    alt="Portal Terintegrasi Laboratorium Alnara Medica Surabaya &amp; Mini-LIS"
+                                    width="1200"
+                                    height="675"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-theme-card/95 border border-theme-border font-mono text-[11px] font-bold text-theme-accent tabular-nums">
+                                    04 • Web Development &amp; SaaS
+                                </div>
+                            </div>
+                            <div class="p-6 space-y-2">
+                                <h3 class="font-display text-xl font-bold text-theme-text group-hover:text-theme-accent transition-colors line-clamp-2">
+                                    Portal Terintegrasi Laboratorium Alnara Medica Surabaya &amp; Mini-LIS
+                                </h3>
+                                <p class="text-xs sm:text-sm text-theme-muted line-clamp-2 leading-relaxed">
+                                    Portal laboratorium klinis terintegrasi mencakup 11 layanan pemeriksaan medis, denah 2 lantai seluas 1.600 m², katalog 16 instrumen medis senilai Rp 13,08 M, Mini-LIS online, serta modul evaluasi akademik.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 flex items-center justify-between text-xs font-mono font-bold text-theme-accent">
+                            <span>Buka Studi Kasus</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                                        <a href="https://www.muhsattarbarakati.my.id/project/omnipdf-offline-suite-railway" class="bento-card rounded-3xl overflow-hidden w-[82vw] sm:w-[420px] lg:w-[460px] shrink-0 snap-start group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 bg-theme-inner overflow-hidden border-b border-theme-border">
+                                <img
+                                    src="https://www.muhsattarbarakati.my.id/images/mockup-omnipdf-suite.webp"
+                                    alt="OmniPDF Offline: 28 Alat Pengolahan PDF Lengkap (100% Client-Side)"
+                                    width="1200"
+                                    height="675"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-theme-card/95 border border-theme-border font-mono text-[11px] font-bold text-theme-accent tabular-nums">
+                                    05 • Otomatisasi &amp; AI Agent
+                                </div>
+                            </div>
+                            <div class="p-6 space-y-2">
+                                <h3 class="font-display text-xl font-bold text-theme-text group-hover:text-theme-accent transition-colors line-clamp-2">
+                                    OmniPDF Offline: 28 Alat Pengolahan PDF Lengkap (100% Client-Side)
+                                </h3>
+                                <p class="text-xs sm:text-sm text-theme-muted line-clamp-2 leading-relaxed">
+                                    Suite pengolahan dokumen PDF lengkap berisi 28 alat (merge, split, compress, convert, proteksi, watermark, dll.) yang memproses file 100% offline/lokal di browser demi privasi dokumen maksimal.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 flex items-center justify-between text-xs font-mono font-bold text-theme-accent">
+                            <span>Buka Studi Kasus</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                                    </div>
             </div>
         </div>
     </section>
