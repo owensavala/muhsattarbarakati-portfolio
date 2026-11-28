@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth" data-theme="cream-mocha">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Platform Undangan Nikah Digital Interaktif (The Wedding of Mira &amp; Yudi) - Muh. Sattar Barakati | Studi Kasus IT Ternate</title>
     <meta name="description" content="Undangan digital interaktif performa tinggi yang dibangun menggunakan React 18, Vite, Tailwind CSS, dan Framer Motion dengan fitur RSVP dan galeri foto Web...">
     <meta name="keywords" content="Muh Sattar Barakati, Sattar Barakati, Owen Barakati, MSB Computer, servis laptop ternate, servis komputer ternate, teknisi jaringan ternate, pasang starlink ternate maluku utara, web developer ternate, operator MIS Integral Hidayatullah, load balancing mikrotik ternate, skripsi informatika unkhair, undangan-kita.online, servis printer ternate">
@@ -149,11 +149,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Compiled Tailwind v4 + Bundled Alpine.js & Tree-shaken Lucide Icons via Vite -->
-    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-BH1e0zsT.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-CtVmBmhV.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-BH1e0zsT.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-CtVmBmhV.js"></script></head>
+    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DcQzz_MG.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-B2jZNSqt.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DcQzz_MG.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-B2jZNSqt.js"></script></head>
 <body
     x-data="{
         currentTheme: localStorage.getItem('msb_theme') || 'cream-mocha',
         mobileMenuOpen: false,
+        isScrolled: false,
         showScrollTop: false,
         scrollProgress: 0,
         toastMessage: '',
@@ -175,128 +176,155 @@
             if (navigator.clipboard) {
                 navigator.clipboard.writeText('sattarbarakati@gmail.com');
             }
-            this.toastMessage = 'Email sattarbarakati@gmail.com berhasil disalin!';
+            this.toastMessage = 'Email sattarbarakati@gmail.com disalin ke clipboard';
             this.toastVisible = true;
-            setTimeout(() => { this.toastVisible = false; }, 2800);
+            setTimeout(() => { this.toastVisible = false; }, 2600);
         },
         onScroll() {
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            this.isScrolled = scrollTop > 24;
             this.showScrollTop = scrollTop > 480;
             this.scrollProgress = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
         }
     }"
     @scroll.window.passive="onScroll()"
+    @keydown.escape.window="mobileMenuOpen = false"
     class="antialiased selection:bg-theme-accent selection:text-white min-h-screen flex flex-col justify-between"
     style="background-color: var(--bg-page); color: var(--text-primary);">
+
+    <!-- Keyboard Accessibility Skip Link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-theme-accent focus:text-sm focus:font-bold focus:shadow-lg">
+        Lewati ke konten utama
+    </a>
 
     <!-- Subtle Editorial Paper / Metal Grain Overlay -->
     <div class="editorial-grain" aria-hidden="true"></div>
 
     <!-- Top Reading Progress Bar -->
-    <div class="fixed top-0 left-0 right-0 h-[3px] z-[70] pointer-events-none no-print">
-        <div class="h-full bg-theme-accent transition-all duration-150" :style="'width: ' + scrollProgress + '%'"></div>
+    <div class="fixed top-0 left-0 right-0 h-[2.5px] z-[70] pointer-events-none no-print" aria-hidden="true">
+        <div class="h-full bg-theme-accent transition-transform duration-150 origin-left" :style="'transform: scaleX(' + (scrollProgress / 100) + ')'"></div>
     </div>
 
-    <!-- Top Navbar -->
-    <header class="sticky top-0 z-50 backdrop-blur-md border-b border-theme-border" style="background-color: var(--nav-bg);">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-            <!-- Brand -->
-            <a href="https://www.muhsattarbarakati.my.id" class="flex items-center gap-3 group shrink-0">
-                <div class="w-10 h-10 rounded-xl bg-theme-accent flex items-center justify-center font-black text-xs tracking-wider shadow-md group-hover:scale-105 transition duration-300">
-                    MSB
+    <!-- Adaptive Floating Editorial Navbar -->
+    <header class="sticky top-0 z-50 px-3 sm:px-6 transition-[padding] duration-200" :class="isScrolled ? 'pt-2.5' : 'pt-0'">
+        <div
+            class="mx-auto backdrop-blur-md nav-shell"
+            :class="isScrolled ? 'max-w-6xl rounded-2xl px-4 sm:px-6 is-scrolled' : 'max-w-7xl rounded-none border-b border-theme-border px-2 sm:px-4'">
+            <div class="h-16 sm:h-[4.5rem] flex items-center justify-between gap-3">
+                <!-- Brand Monogram -->
+                <a href="https://www.muhsattarbarakati.my.id" class="flex items-center gap-3 group shrink-0 min-h-[44px]">
+                    <div class="w-9 h-9 rounded-xl bg-theme-accent flex items-center justify-center font-mono font-bold text-[11px] tracking-wider shadow-sm btn-tactile">
+                        MSB
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-display font-bold text-theme-text text-base sm:text-lg block tracking-tight group-hover:text-theme-accent transition-colors duration-150">Sattar Barakati</span>
+                        <span class="text-[11px] text-theme-muted font-mono block">Owen • Ternate</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links (Clean Architectural Pill) -->
+                <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-theme-card/60 border border-theme-border text-[13px] font-semibold">
+                    <a href="https://www.muhsattarbarakati.my.id" class="px-3.5 py-1.5 rounded-lg btn-tactile text-theme-muted hover:text-theme-text">
+                        Beranda
+                    </a>
+                    <a href="https://www.muhsattarbarakati.my.id#layanan" class="px-3.5 py-1.5 rounded-lg text-theme-muted hover:text-theme-text btn-tactile">
+                        Layanan
+                    </a>
+                    <a href="https://www.muhsattarbarakati.my.id#proyek" class="px-3.5 py-1.5 rounded-lg text-theme-muted hover:text-theme-text btn-tactile">
+                        Proyek
+                    </a>
+                    <a href="https://www.muhsattarbarakati.my.id/about" class="px-3.5 py-1.5 rounded-lg btn-tactile text-theme-muted hover:text-theme-text">
+                        Tentang &amp; CV
+                    </a>
+                </nav>
+
+                <!-- Right Controls: Compact 2-Segment Theme Toggle, CTA, & Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- 2-Segment Sliding Theme Switcher (Mocha | Noir) -->
+                    <button
+                        type="button"
+                        @click="toggleTheme($event)"
+                        :aria-label="'Ganti tema ke ' + (currentTheme === 'cream-mocha' ? 'Noir Gold' : 'Cream Mocha')"
+                        title="Ganti Tema Visual (Cream Mocha ↔ Noir Gold)"
+                        class="relative inline-flex items-center p-1 rounded-xl border border-theme-border bg-theme-card/80 text-[11px] font-mono font-bold cursor-pointer btn-tactile min-h-[40px]">
+                        <!-- Sliding Active Thumb -->
+                        <span
+                            aria-hidden="true"
+                            class="theme-segment-thumb absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-theme-inner border border-theme-border shadow-xs"
+                            :class="currentTheme === 'noir-gold' ? 'translate-x-full' : 'translate-x-0'"></span>
+
+                        <span class="relative z-10 flex items-center gap-1 px-2 sm:px-2.5 py-1 transition-colors duration-150" :class="currentTheme === 'cream-mocha' ? 'text-theme-accent' : 'text-theme-muted'">
+                            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Mocha</span>
+                        </span>
+                        <span class="relative z-10 flex items-center gap-1 px-2 sm:px-2.5 py-1 transition-colors duration-150" :class="currentTheme === 'noir-gold' ? 'text-theme-accent' : 'text-theme-muted'">
+                            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Noir</span>
+                        </span>
+                    </button>
+
+                    <!-- Primary Contact CTA -->
+                    <a href="https://wa.me/6285218403629?text=Halo%20Sattar%20(Owen),%20saya%20tertarik%20untuk%20diskusi%20proyek%20atau%20servis..." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-theme-accent font-bold text-xs sm:text-[13px] items-center gap-2 shadow-sm btn-tactile min-h-[40px] shrink-0">
+                        <i data-lucide="message-square" class="w-4 h-4"></i>
+                        <span>Diskusi</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle (44x44px hit target) -->
+                    <button
+                        type="button"
+                        @click="mobileMenuOpen = !mobileMenuOpen"
+                        :aria-expanded="mobileMenuOpen.toString()"
+                        aria-label="Buka atau tutup menu navigasi"
+                        class="md:hidden w-11 h-11 rounded-xl border border-theme-border bg-theme-inner text-theme-text hover:text-theme-accent flex items-center justify-center btn-tactile cursor-pointer">
+                        <span x-show="!mobileMenuOpen"><i data-lucide="menu" class="w-5 h-5"></i></span>
+                        <span x-show="mobileMenuOpen" x-cloak><i data-lucide="x" class="w-5 h-5"></i></span>
+                    </button>
                 </div>
-                <div>
-                    <span class="font-display font-bold text-theme-text text-lg leading-none block tracking-tight group-hover:text-theme-accent transition">MSB Masterpiece</span>
-                    <span class="text-[11px] text-theme-muted font-mono mt-0.5 block">Muh. Sattar Barakati</span>
-                </div>
-            </a>
-
-            <!-- Desktop Navigation Links -->
-            <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-8 text-sm font-semibold">
-                <a href="https://www.muhsattarbarakati.my.id" class="text-theme-muted hover:text-theme-text transition">
-                    Katalog Proyek
-                </a>
-                <a href="https://www.muhsattarbarakati.my.id/about" class="text-theme-muted hover:text-theme-text transition">
-                    Tentang & CV (Bento)
-                </a>
-            </nav>
-
-            <!-- Right Controls: Theme Switcher, WhatsApp CTA, & Mobile Menu Toggle -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Theme Switcher Button -->
-                <button
-                    type="button"
-                    @click="toggleTheme($event)"
-                    aria-label="Ganti Tema Visual antara Cream Mocha dan Noir Gold"
-                    class="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl border border-theme-border bg-theme-inner hover:bg-theme-card text-xs font-mono font-bold transition duration-300 shadow-sm group cursor-pointer"
-                    title="Ganti Tema Visual (Cream Mocha ↔ Noir Gold)">
-
-                    <span x-show="currentTheme === 'cream-mocha'" class="flex items-center gap-1.5 text-theme-accent">
-                        <i data-lucide="coffee" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Cream Mocha</span>
-                        <span class="hidden lg:inline text-[10px] px-1.5 py-0.5 rounded bg-theme-card text-theme-text border border-theme-border font-medium">Hangat</span>
-                    </span>
-
-                    <span x-show="currentTheme === 'noir-gold'" x-cloak class="flex items-center gap-1.5 text-theme-accent">
-                        <i data-lucide="crown" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Noir Gold</span>
-                        <span class="hidden lg:inline text-[10px] px-1.5 py-0.5 rounded bg-theme-card text-theme-accent border border-theme-border font-extrabold">Eksklusif</span>
-                    </span>
-
-                    <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-theme-muted group-hover:rotate-180 transition duration-300"></i>
-                </button>
-
-                <!-- Quick WhatsApp CTA -->
-                <a href="https://wa.me/6285218403629?text=Halo%20Sattar%20(Owen),%20saya%20tertarik%20untuk%20diskusi%20proyek%20atau%20servis..." target="_blank" rel="noopener noreferrer" class="hidden sm:flex px-4 py-2 rounded-xl bg-theme-accent font-bold text-xs sm:text-sm items-center gap-2 shadow-md transition hover:scale-105 shrink-0">
-                    <i data-lucide="message-square" class="w-4 h-4"></i>
-                    <span>Mari Diskusi</span>
-                </a>
-
-                <!-- Mobile Hamburger Button -->
-                <button
-                    type="button"
-                    @click="mobileMenuOpen = !mobileMenuOpen"
-                    :aria-expanded="mobileMenuOpen.toString()"
-                    aria-label="Buka Menu Navigasi Mobile"
-                    class="md:hidden p-2 rounded-xl border border-theme-border bg-theme-inner text-theme-text hover:text-theme-accent transition cursor-pointer">
-                    <span x-show="!mobileMenuOpen"><i data-lucide="menu" class="w-5 h-5"></i></span>
-                    <span x-show="mobileMenuOpen" x-cloak><i data-lucide="x" class="w-5 h-5"></i></span>
-                </button>
             </div>
-        </div>
 
-        <!-- Mobile Collapsible Navigation Drawer -->
-        <nav
-            x-show="mobileMenuOpen"
-            x-cloak
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0 -translate-y-2"
-            x-transition:enter-end="opacity-100 translate-y-0"
-            x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100 translate-y-0"
-            x-transition:leave-end="opacity-0 -translate-y-2"
-            aria-label="Navigasi Mobile"
-            class="md:hidden border-t border-theme-border bg-theme-card px-4 py-4 space-y-2 shadow-lg">
-            <a href="https://www.muhsattarbarakati.my.id" @click="mobileMenuOpen = false" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-theme-text hover:bg-theme-inner transition">
-                Katalog Proyek
-            </a>
-            <a href="https://www.muhsattarbarakati.my.id/about" @click="mobileMenuOpen = false" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-theme-text hover:bg-theme-inner transition">
-                Tentang & CV (Bento Profile)
-            </a>
-            <button type="button" @click="copyEmail(); mobileMenuOpen = false" class="w-full text-left flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-theme-text hover:bg-theme-inner border border-theme-border transition">
-                <i data-lucide="mail" class="w-4 h-4 text-theme-accent"></i>
-                <span>Salin Email (sattarbarakati@gmail.com)</span>
-            </button>
-            <a href="https://wa.me/6285218403629?text=Halo%20Sattar%20(Owen),%20saya%20tertarik%20untuk%20diskusi%20proyek%20atau%20servis..." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-theme-accent font-bold text-sm shadow-md">
-                <i data-lucide="message-square" class="w-4 h-4"></i>
-                <span>Hubungi WhatsApp (0852-1840-3629)</span>
-            </a>
-        </nav>
+            <!-- Mobile Collapsible Navigation Sheet (220ms --ease-drawer, origin top) -->
+            <nav
+                x-show="mobileMenuOpen"
+                x-cloak
+                x-transition:enter="transition duration-200 ease-out origin-top"
+                x-transition:enter-start="opacity-0 scale-[0.97] -translate-y-1"
+                x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                x-transition:leave="transition duration-150 ease-out origin-top"
+                x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                x-transition:leave-end="opacity-0 scale-[0.97] -translate-y-1"
+                aria-label="Navigasi Mobile"
+                style="overscroll-behavior: contain;"
+                class="md:hidden border-t border-theme-border py-3 pb-4 space-y-1.5">
+                <a href="https://www.muhsattarbarakati.my.id" @click="mobileMenuOpen = false" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold btn-tactile text-theme-text hover:bg-theme-inner/70">
+                    <span>Beranda &amp; Katalog Proyek</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-theme-muted"></i>
+                </a>
+                <a href="https://www.muhsattarbarakati.my.id#layanan" @click="mobileMenuOpen = false" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-theme-text hover:bg-theme-inner/70 btn-tactile">
+                    <span>3 Pilar Layanan IT</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-theme-muted"></i>
+                </a>
+                <a href="https://www.muhsattarbarakati.my.id/about" @click="mobileMenuOpen = false" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold btn-tactile text-theme-text hover:bg-theme-inner/70">
+                    <span>Tentang &amp; CV (Bento Profile)</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-theme-muted"></i>
+                </a>
+
+                <div class="pt-2 mt-2 border-t border-theme-border grid grid-cols-2 gap-2">
+                    <button type="button" @click="copyEmail(); mobileMenuOpen = false" class="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl text-xs font-mono font-bold text-theme-text bg-theme-inner border border-theme-border btn-tactile cursor-pointer">
+                        <i data-lucide="mail" class="w-4 h-4 text-theme-accent"></i>
+                        <span>Salin Email</span>
+                    </button>
+                    <a href="https://wa.me/6285218403629?text=Halo%20Sattar%20(Owen),%20saya%20tertarik%20untuk%20diskusi%20proyek%20atau%20servis..." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-theme-accent font-bold text-xs shadow-sm btn-tactile">
+                        <i data-lucide="message-square" class="w-4 h-4"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
     </header>
 
     <!-- Main Content Slot -->
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
 
     <!-- Top Navigation & Breadcrumbs -->
@@ -361,7 +389,7 @@
             </div>
 
             <div class="flex items-center gap-3 shrink-0">
-                                <a href="https://undangan-nikah-three-navy.vercel.app" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-theme-accent text-xs font-mono font-bold shadow-md transition flex items-center gap-1.5 hover:scale-105">
+                                <a href="https://undangan-nikah-three-navy.vercel.app" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-theme-accent text-xs font-mono font-bold shadow-md btn-tactile flex items-center gap-1.5 min-h-[40px]">
                     <i data-lucide="globe" class="w-4 h-4"></i>
                     <span>Live Demo</span>
                 </a>
@@ -485,7 +513,7 @@
             Diskusikan kebutuhan jaringan, perbaikan armada komputer, atau sistem web Anda bersama Muh. Sattar Barakati.
         </p>
         <div class="pt-4 flex flex-wrap justify-center gap-4">
-            <a href="https://wa.me/6285218403629?text=Halo%20Sattar,%20saya%20tertarik%20dengan%20proyek%20Platform+Undangan+Nikah+Digital+Interaktif+%28The+Wedding+of+Mira+%26+Yudi%29..." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-theme-accent font-bold text-sm flex items-center gap-2 shadow-lg transition hover:scale-105">
+            <a href="https://wa.me/6285218403629?text=Halo%20Sattar,%20saya%20tertarik%20dengan%20proyek%20Platform+Undangan+Nikah+Digital+Interaktif+%28The+Wedding+of+Mira+%26+Yudi%29..." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-theme-accent font-bold text-sm flex items-center gap-2 shadow-lg btn-tactile min-h-[44px]">
                 <i data-lucide="message-square" class="w-4 h-4"></i>
                 <span>Hubungi via WhatsApp (0852-1840-3629)</span>
             </a>
@@ -506,13 +534,13 @@
                 <p class="text-theme-muted mt-1">Amasing Bukit Sere, 02 Juli 2002 • Kalumata, Kota Ternate</p>
                 <p class="text-theme-muted mt-0.5">
                     Email: <button type="button" @click="copyEmail()" class="text-theme-accent hover:underline font-bold cursor-pointer">sattarbarakati@gmail.com</button>
-                    • WA: <span class="text-theme-accent font-bold">0852-1840-3629</span>
+                    • WA: <span class="text-theme-accent font-bold tabular-nums">0852-1840-3629</span>
                 </p>
             </div>
             <div class="flex items-center gap-6 text-sm">
-                <a href="https://www.linkedin.com/in/muh-sattar-barakati-16b48a2b6/" target="_blank" rel="noopener noreferrer" class="hover:text-theme-accent font-semibold transition">LinkedIn</a>
-                <a href="https://github.com/owensavala" target="_blank" rel="noopener noreferrer" class="hover:text-theme-accent font-semibold transition">GitHub</a>
-                <a href="https://www.tiktok.com/@str_wtx" target="_blank" rel="noopener noreferrer" class="hover:text-theme-accent font-semibold transition">TikTok</a>
+                <a href="https://www.linkedin.com/in/muh-sattar-barakati-16b48a2b6/" target="_blank" rel="noopener noreferrer" class="hover:text-theme-accent font-semibold transition-colors duration-150">LinkedIn</a>
+                <a href="https://github.com/owensavala" target="_blank" rel="noopener noreferrer" class="hover:text-theme-accent font-semibold transition-colors duration-150">GitHub</a>
+                <a href="https://www.tiktok.com/@str_wtx" target="_blank" rel="noopener noreferrer" class="hover:text-theme-accent font-semibold transition-colors duration-150">TikTok</a>
             </div>
         </div>
     </footer>
@@ -522,29 +550,30 @@
         type="button"
         x-show="showScrollTop"
         x-cloak
-        x-transition:enter="transition ease-out duration-200"
-        x-transition:enter-start="opacity-0 translate-y-4"
-        x-transition:enter-end="opacity-100 translate-y-0"
-        x-transition:leave="transition ease-in duration-150"
-        x-transition:leave-start="opacity-100 translate-y-0"
-        x-transition:leave-end="opacity-0 translate-y-4"
+        x-transition:enter="transition duration-200 ease-out"
+        x-transition:enter-start="opacity-0 translate-y-3 scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition duration-150 ease-out"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 translate-y-3 scale-95"
         @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
         aria-label="Kembali ke atas"
-        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-theme-accent shadow-xl flex items-center justify-center hover:scale-110 transition cursor-pointer no-print">
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-theme-accent shadow-xl flex items-center justify-center btn-tactile cursor-pointer no-print">
         <i data-lucide="arrow-up" class="w-5 h-5"></i>
     </button>
 
-    <!-- Copy Email Toast -->
+    <!-- Copy Email Toast (aria-live polite) -->
     <div
         x-show="toastVisible"
         x-cloak
-        x-transition:enter="transition ease-out duration-200"
-        x-transition:enter-start="opacity-0 translate-y-4"
-        x-transition:enter-end="opacity-100 translate-y-0"
-        x-transition:leave="transition ease-in duration-150"
-        x-transition:leave-start="opacity-100 translate-y-0"
-        x-transition:leave-end="opacity-0 translate-y-4"
+        x-transition:enter="transition duration-200 ease-out"
+        x-transition:enter-start="opacity-0 translate-y-3 scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition duration-150 ease-out"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 translate-y-3 scale-95"
         role="status"
+        aria-live="polite"
         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-theme-card border border-theme-accent text-theme-text text-xs font-mono font-bold shadow-2xl flex items-center gap-2 no-print">
         <i data-lucide="check-circle-2" class="w-4 h-4 text-theme-accent"></i>
         <span x-text="toastMessage"></span>
