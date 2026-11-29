@@ -352,7 +352,7 @@
     "src": "node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-800-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BV9s8MTI.css",
+    "file": "assets/app-66hkqdt1.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -361,7 +361,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-ByQ47d9-.js",
+    "file": "assets/app-Bo-bQbLP.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
