@@ -110,7 +110,7 @@
     </script>
 
     <!-- Compiled Tailwind v4 + Self-Hosted @fontsource Fonts + GSAP + Alpine.js via Vite -->
-    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-66hkqdt1.css" /><link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-Bo-bQbLP.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-66hkqdt1.css" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-Bo-bQbLP.js"></script></head>
+    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DcJnbnEa.css" /><link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-LmhA3eOR.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DcJnbnEa.css" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-LmhA3eOR.js"></script></head>
 <body
     x-data="{
         currentTheme: localStorage.getItem('msb_theme') || 'cream-mocha',
@@ -120,6 +120,7 @@
         isScrolled: false,
         showScrollTop: false,
         scrollProgress: 0,
+        activeSection: 'home',
         toastMessage: '',
         toastVisible: false,
         toggleTheme(event) {
@@ -158,6 +159,19 @@
             this.isScrolled = scrollTop > 24;
             this.showScrollTop = scrollTop > 480;
             this.scrollProgress = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+            const layananEl = document.getElementById('layanan');
+            const proyekEl = document.getElementById('proyek');
+            if (layananEl && proyekEl) {
+                const proyekTop = proyekEl.getBoundingClientRect().top;
+                const layananTop = layananEl.getBoundingClientRect().top;
+                if (proyekTop <= 180) {
+                    this.activeSection = 'proyek';
+                } else if (layananTop <= 180) {
+                    this.activeSection = 'layanan';
+                } else {
+                    this.activeSection = 'home';
+                }
+            }
         }
     }"
     @scroll.window.passive="onScroll()"
@@ -203,13 +217,25 @@
 
                 <!-- Desktop Navigation Links -->
                 <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-theme-card/60 border border-theme-border text-[13px] font-semibold">
-                    <a href="https://www.muhsattarbarakati.my.id" class="px-3 py-1.5 rounded-lg whitespace-nowrap btn-tactile text-theme-muted hover:text-theme-text">
+                    <a
+                        href="https://www.muhsattarbarakati.my.id"
+                        @click="activeSection = 'home'"
+                        :class="activeSection === 'home' ? 'bg-theme-inner text-theme-text shadow-xs font-bold' : 'text-theme-muted hover:text-theme-text'"
+                        class="px-3 py-1.5 rounded-lg whitespace-nowrap btn-tactile">
                         Beranda
                     </a>
-                    <a href="https://www.muhsattarbarakati.my.id#layanan" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-theme-muted hover:text-theme-text btn-tactile">
+                    <a
+                        href="https://www.muhsattarbarakati.my.id#layanan"
+                        @click="activeSection = 'layanan'"
+                        :class="activeSection === 'layanan' ? 'bg-theme-inner text-theme-text shadow-xs font-bold' : 'text-theme-muted hover:text-theme-text'"
+                        class="px-3 py-1.5 rounded-lg whitespace-nowrap btn-tactile">
                         Layanan
                     </a>
-                    <a href="https://www.muhsattarbarakati.my.id#proyek" class="px-3 py-1.5 rounded-lg whitespace-nowrap text-theme-muted hover:text-theme-text btn-tactile">
+                    <a
+                        href="https://www.muhsattarbarakati.my.id#proyek"
+                        @click="activeSection = 'proyek'"
+                        :class="activeSection === 'proyek' ? 'bg-theme-inner text-theme-text shadow-xs font-bold' : 'text-theme-muted hover:text-theme-text'"
+                        class="px-3 py-1.5 rounded-lg whitespace-nowrap btn-tactile">
                         Proyek
                     </a>
                     <a href="https://www.muhsattarbarakati.my.id/about" class="px-3 py-1.5 rounded-lg whitespace-nowrap btn-tactile text-theme-muted hover:text-theme-text">
@@ -317,11 +343,21 @@
 
     <!-- Main Content Slot -->
     <main id="main-content" class="flex-1">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+        <div x-data="{
+    lightboxOpen: false,
+    lightboxSrc: '',
+    lightboxCaption: '',
+    openLightbox(src, cap) {
+        this.lightboxSrc = src;
+        this.lightboxCaption = cap || '';
+        this.lightboxOpen = true;
+        this.$nextTick(() => { if (window.renderIcons) window.renderIcons(); });
+    }
+}" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
 
     <!-- Top Navigation & Breadcrumbs -->
     <div>
-        <a href="https://www.muhsattarbarakati.my.id" class="inline-flex items-center gap-2 text-xs font-mono text-theme-muted hover:text-theme-accent transition mb-6">
+        <a href="https://www.muhsattarbarakati.my.id#proyek" class="inline-flex items-center gap-2 text-xs font-mono text-theme-muted hover:text-theme-accent transition mb-6">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
             <span>Kembali ke Katalog Proyek</span>
         </a>
@@ -429,14 +465,18 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <div class="bento-card rounded-2xl overflow-hidden group">
-                <div class="h-64 bg-theme-inner overflow-hidden">
+                        <button type="button" @click="openLightbox('https:\/\/www.muhsattarbarakati.my.id\/images\/mockup-ponpes-darussalam.webp', 'Beranda Portal Resmi Multi-Unit \u0026 PSB Online Ponpes Darussalam Bacan')" class="bento-card rounded-2xl overflow-hidden group text-left cursor-zoom-in w-full flex flex-col">
+                <div class="aspect-video w-full bg-theme-inner overflow-hidden relative">
                     <img src="https://www.muhsattarbarakati.my.id/images/mockup-ponpes-darussalam.webp" alt="Beranda Portal Resmi Multi-Unit &amp; PSB Online Ponpes Darussalam Bacan" width="1200" height="675" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <span class="absolute bottom-2.5 right-2.5 px-2 py-1 rounded-md bg-theme-card/90 border border-theme-border text-[10px] font-mono text-theme-text opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                        <i data-lucide="maximize-2" class="w-3 h-3 text-theme-accent"></i>
+                        <span>Perbesar</span>
+                    </span>
                 </div>
-                                <div class="p-3.5 text-xs text-theme-muted font-mono border-t border-theme-border bg-theme-card">
+                                <div class="p-3.5 text-xs text-theme-muted font-mono border-t border-theme-border bg-theme-card w-full flex-1">
                     Beranda Portal Resmi Multi-Unit &amp; PSB Online Ponpes Darussalam Bacan
                 </div>
-                            </div>
+                            </button>
                     </div>
     </div>
     
@@ -509,11 +549,28 @@
                 <i data-lucide="message-square" class="w-4 h-4"></i>
                 <span>Hubungi via WhatsApp (0852-1840-3629)</span>
             </a>
-            <a href="https://www.muhsattarbarakati.my.id" class="px-6 py-3.5 rounded-xl bg-theme-inner hover:bg-theme-card text-theme-text font-semibold text-sm border border-theme-border transition">
+            <a href="https://www.muhsattarbarakati.my.id#proyek" class="px-6 py-3.5 rounded-xl bg-theme-inner hover:bg-theme-card text-theme-text font-semibold text-sm border border-theme-border transition">
                 Lihat Proyek Lain
             </a>
         </div>
     </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <template x-teleport="body">
+        <div x-show="lightboxOpen" x-cloak @keydown.escape.window="lightboxOpen = false" @click.self="lightboxOpen = false" role="dialog" aria-modal="true" aria-label="Pratinjau Dokumentasi Proyek" class="fixed inset-0 z-[95] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-xs">
+            <div class="relative w-full max-w-4xl rounded-2xl bg-theme-card border border-theme-border overflow-hidden shadow-2xl">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-theme-border bg-theme-inner gap-3">
+                    <span class="text-xs font-mono text-theme-text truncate" x-text="lightboxCaption"></span>
+                    <button type="button" @click="lightboxOpen = false" aria-label="Tutup pratinjau gambar" class="p-1.5 rounded-lg bg-theme-card border border-theme-border text-theme-muted hover:text-theme-text cursor-pointer shrink-0">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="bg-black/40 flex items-center justify-center p-2 sm:p-4 max-h-[80vh]">
+                    <img :src="lightboxSrc" :alt="lightboxCaption" class="max-h-[72vh] w-auto max-w-full rounded-lg object-contain">
+                </div>
+            </div>
+        </div>
+    </template>
 
 </div>
     </main>
@@ -727,7 +784,7 @@
         x-transition:leave-end="opacity-0 translate-y-3 scale-95"
         @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
         aria-label="Kembali ke atas"
-        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-theme-accent shadow-xl flex items-center justify-center btn-tactile cursor-pointer no-print">
+        class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-theme-accent shadow-xl flex items-center justify-center btn-tactile cursor-pointer no-print">
         <i data-lucide="arrow-up" class="w-5 h-5"></i>
     </button>
 
