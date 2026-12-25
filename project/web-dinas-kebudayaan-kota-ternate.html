@@ -110,7 +110,7 @@
     </script>
 
     <!-- Compiled Tailwind v4 + Self-Hosted @fontsource Fonts + GSAP + Alpine.js via Vite -->
-    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DcJnbnEa.css" /><link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-LmhA3eOR.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DcJnbnEa.css" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-LmhA3eOR.js"></script></head>
+    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-KNs2pOM-.css" /><link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-Dcs215xM.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-KNs2pOM-.css" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-Dcs215xM.js"></script></head>
 <body
     x-data="{
         currentTheme: localStorage.getItem('msb_theme') || 'cream-mocha',
@@ -135,6 +135,8 @@
             } else {
                 apply();
             }
+            if (window.updateVantaTheme) window.updateVantaTheme(this.currentTheme);
+            if (window.refreshRoughNotations) setTimeout(() => window.refreshRoughNotations(), 160);
         },
         openCmd() {
             this.cmdOpen = true;
@@ -180,6 +182,9 @@
     class="antialiased selection:bg-theme-accent selection:text-white min-h-screen flex flex-col justify-between"
     style="background-color: var(--bg-page); color: var(--text-primary);">
 
+    <!-- Vanta.js Interactive WebGL Background -->
+    <div id="vanta-bg" aria-hidden="true"></div>
+
     <!-- Keyboard Accessibility Skip Link -->
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-theme-accent focus:text-sm focus:font-bold focus:shadow-lg">
         Lewati ke konten utama
@@ -188,7 +193,9 @@
     <!-- Subtle Editorial Paper / Metal Grain Overlay -->
     <div class="editorial-grain" aria-hidden="true"></div>
 
-    <!-- Contextual Pointer Cursor Pill (Desktop Fine Pointer Only) -->
+    <!-- Custom Cursor (Dot + Trailing Ring + Contextual Pill — Desktop Fine Pointer Only) -->
+    <div id="custom-cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+    <div id="custom-cursor-dot" class="cursor-dot" aria-hidden="true"></div>
     <div id="contextual-cursor-pill" class="cursor-pill" aria-hidden="true">
         <span id="contextual-cursor-text">Lihat ↗</span>
     </div>
@@ -238,6 +245,70 @@
                         class="px-3 py-1.5 rounded-lg whitespace-nowrap btn-tactile">
                         Proyek
                     </a>
+
+                    <!-- Interactive Dropdown Menu: Eksplorasi -->
+                    <div x-data="{ dropOpen: false }" @click.outside="dropOpen = false" @keydown.escape.window="dropOpen = false" class="relative">
+                        <button
+                            type="button"
+                            @click="dropOpen = !dropOpen; $nextTick(() => { if (window.renderIcons) window.renderIcons(); })"
+                            aria-haspopup="menu"
+                            :aria-expanded="dropOpen.toString()"
+                            class="px-3 py-1.5 rounded-lg whitespace-nowrap btn-tactile text-theme-muted hover:text-theme-text inline-flex items-center gap-1 cursor-pointer">
+                            <span>Eksplorasi</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" :class="dropOpen ? 'rotate-180 text-theme-accent' : ''"></i>
+                        </button>
+
+                        <div
+                            x-show="dropOpen"
+                            x-cloak
+                            role="menu"
+                            aria-label="Menu Eksplorasi"
+                            x-transition:enter="transition duration-180 ease-out origin-top-left"
+                            x-transition:enter-start="opacity-0 scale-95 -translate-y-1.5"
+                            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                            x-transition:leave="transition duration-120 ease-in origin-top-left"
+                            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                            x-transition:leave-end="opacity-0 scale-95 -translate-y-1.5"
+                            class="dropdown-panel absolute left-0 top-full mt-2 w-64 rounded-2xl bg-theme-card/95 backdrop-blur-md border border-theme-border p-2 space-y-1 z-50">
+                            <a href="https://www.muhsattarbarakati.my.id#horizontal-showcase" role="menuitem" @click="dropOpen = false" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-theme-inner transition-colors group">
+                                <span class="w-8 h-8 rounded-lg bg-theme-inner border border-theme-border flex items-center justify-center text-theme-accent shrink-0">
+                                    <i data-lucide="layers" class="w-4 h-4"></i>
+                                </span>
+                                <span class="leading-tight">
+                                    <span class="block text-xs font-bold text-theme-text group-hover:text-theme-accent transition-colors">Sorotan Karya</span>
+                                    <span class="block text-[11px] text-theme-muted font-normal mt-0.5">5 proyek terbaik horizontal reel</span>
+                                </span>
+                            </a>
+                            <a href="https://www.muhsattarbarakati.my.id#peta-ekspedisi" role="menuitem" @click="dropOpen = false" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-theme-inner transition-colors group">
+                                <span class="w-8 h-8 rounded-lg bg-theme-inner border border-theme-border flex items-center justify-center text-theme-accent shrink-0">
+                                    <i data-lucide="map" class="w-4 h-4"></i>
+                                </span>
+                                <span class="leading-tight">
+                                    <span class="block text-xs font-bold text-theme-text group-hover:text-theme-accent transition-colors">Peta Ekspedisi</span>
+                                    <span class="block text-[11px] text-theme-muted font-normal mt-0.5">Jangkauan 4 wilayah Maluku Utara</span>
+                                </span>
+                            </a>
+                            <a href="https://www.muhsattarbarakati.my.id#produk" role="menuitem" @click="dropOpen = false" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-theme-inner transition-colors group">
+                                <span class="w-8 h-8 rounded-lg bg-theme-inner border border-theme-border flex items-center justify-center text-theme-accent shrink-0">
+                                    <i data-lucide="package" class="w-4 h-4"></i>
+                                </span>
+                                <span class="leading-tight">
+                                    <span class="block text-xs font-bold text-theme-text group-hover:text-theme-accent transition-colors">Aplikasi Siap Pakai</span>
+                                    <span class="block text-[11px] text-theme-muted font-normal mt-0.5">Private Suite &amp; request demo</span>
+                                </span>
+                            </a>
+                            <a href="https://www.muhsattarbarakati.my.id#konsultasi" role="menuitem" @click="dropOpen = false" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-theme-inner transition-colors group">
+                                <span class="w-8 h-8 rounded-lg bg-theme-inner border border-theme-border flex items-center justify-center text-theme-accent shrink-0">
+                                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                                </span>
+                                <span class="leading-tight">
+                                    <span class="block text-xs font-bold text-theme-text group-hover:text-theme-accent transition-colors">Konsultasi Cepat</span>
+                                    <span class="block text-[11px] text-theme-muted font-normal mt-0.5">Susun brief langsung ke WhatsApp</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+
                     <a href="https://www.muhsattarbarakati.my.id/about" class="px-3 py-1.5 rounded-lg whitespace-nowrap btn-tactile text-theme-muted hover:text-theme-text">
                         Tentang &amp; CV
                     </a>
@@ -279,7 +350,7 @@
                     </button>
 
                     <!-- Primary Contact CTA -->
-                    <a href="https://wa.me/6285218403629?text=Halo%20Sattar%20(Owen),%20saya%20tertarik%20untuk%20diskusi%20proyek%20atau%20servis..." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-theme-accent font-bold text-xs sm:text-[13px] items-center gap-2 shadow-sm btn-tactile min-h-[40px] shrink-0">
+                    <a href="https://wa.me/6285218403629?text=Halo%20Sattar%20(Owen),%20saya%20tertarik%20untuk%20diskusi%20proyek%20atau%20servis..." target="_blank" rel="noopener noreferrer" data-magnetic class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-theme-accent font-bold text-xs sm:text-[13px] items-center gap-2 shadow-sm btn-tactile min-h-[40px] shrink-0">
                         <i data-lucide="message-square" class="w-4 h-4"></i>
                         <span>Diskusi</span>
                     </a>
@@ -342,7 +413,7 @@
     </header>
 
     <!-- Main Content Slot -->
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class="flex-1 relative z-10">
         <div x-data="{
     lightboxOpen: false,
     lightboxSrc: '',
@@ -596,7 +667,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-theme-border bg-theme-card py-12 text-xs text-theme-muted font-mono mt-20">
+    <footer class="relative z-10 border-t border-theme-border bg-theme-card py-12 text-xs text-theme-muted font-mono mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
                 <p class="font-display text-theme-text font-bold text-base">Muh. Sattar Barakati (Owen)</p>
@@ -791,9 +862,10 @@
         </div>
     </div>
 
-    <!-- Floating Scroll-to-Top Button -->
+    <!-- Floating Back-to-Top Button with Circular Scroll Progress Ring -->
     <button
         type="button"
+        data-magnetic
         x-show="showScrollTop"
         x-cloak
         x-transition:enter="transition duration-200 ease-out"
@@ -802,10 +874,14 @@
         x-transition:leave="transition duration-150 ease-out"
         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
         x-transition:leave-end="opacity-0 translate-y-3 scale-95"
-        @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        @click="window.smoothScrollToTop ? window.smoothScrollToTop() : window.scrollTo({ top: 0, behavior: 'smooth' })"
         aria-label="Kembali ke atas"
-        class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-theme-accent shadow-xl flex items-center justify-center btn-tactile cursor-pointer no-print">
-        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+        class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-11 h-11 rounded-full bg-theme-card border border-theme-border text-theme-text hover:text-theme-accent shadow-xl flex items-center justify-center btn-tactile cursor-pointer no-print group">
+        <svg viewBox="0 0 44 44" class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" aria-hidden="true">
+            <circle cx="22" cy="22" r="19" fill="none" stroke="var(--color-border)" stroke-width="2.5" />
+            <circle cx="22" cy="22" r="19" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="119.38" :stroke-dashoffset="119.38 - (119.38 * scrollProgress / 100)" class="scroll-top-ring" />
+        </svg>
+        <i data-lucide="arrow-up" class="w-4 h-4 relative z-10 text-theme-accent transition-transform duration-150 group-hover:-translate-y-0.5"></i>
     </button>
 
     <!-- Copy Email Toast (aria-live polite) -->
