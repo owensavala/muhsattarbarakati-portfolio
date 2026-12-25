@@ -110,7 +110,7 @@
     </script>
 
     <!-- Compiled Tailwind v4 + Self-Hosted @fontsource Fonts + GSAP + Alpine.js via Vite -->
-    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-KNs2pOM-.css" /><link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-Dcs215xM.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-KNs2pOM-.css" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-Dcs215xM.js"></script></head>
+    <link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-B39YWo8w.css" /><link rel="preload" as="style" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><link rel="modulepreload" as="script" href="https://www.muhsattarbarakati.my.id/build/assets/app-q619PCzV.js" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-B39YWo8w.css" /><link rel="stylesheet" href="https://www.muhsattarbarakati.my.id/build/assets/app-DRXKN-No.css" /><script type="module" src="https://www.muhsattarbarakati.my.id/build/assets/app-q619PCzV.js"></script></head>
 <body
     x-data="{
         currentTheme: localStorage.getItem('msb_theme') || 'cream-mocha',
@@ -128,15 +128,17 @@
                 this.currentTheme = this.currentTheme === 'cream-mocha' ? 'noir-gold' : 'cream-mocha';
                 document.documentElement.setAttribute('data-theme', this.currentTheme);
                 localStorage.setItem('msb_theme', this.currentTheme);
-                this.$nextTick(() => { if (window.renderIcons) window.renderIcons(); });
+                this.$nextTick(() => {
+                    if (window.renderIcons) window.renderIcons();
+                    if (window.updateVantaTheme) window.updateVantaTheme(this.currentTheme);
+                    if (window.refreshRoughNotations) setTimeout(() => window.refreshRoughNotations(), 140);
+                });
             };
             if (window.switchThemeWithRipple) {
                 window.switchThemeWithRipple(event, apply);
             } else {
                 apply();
             }
-            if (window.updateVantaTheme) window.updateVantaTheme(this.currentTheme);
-            if (window.refreshRoughNotations) setTimeout(() => window.refreshRoughNotations(), 160);
         },
         openCmd() {
             this.cmdOpen = true;
@@ -710,7 +712,7 @@
                     Dari Kabel Fisik hingga <span data-text-anim="highlighter" class="text-highlighter italic text-theme-accent">Aplikasi Web</span>.
                 </h2>
                 <p class="text-sm sm:text-base text-theme-muted leading-relaxed">
-                    Setiap proyek dikerjakan dengan pendekatan <span data-rough-notation="box" class="font-semibold text-theme-text">end-to-end</span>: memahami kondisi lapangan di kepulauan, merancang jaringan yang stabil, hingga membangun software modern yang cepat diakses.
+                    Setiap proyek dikerjakan dengan pendekatan <span data-rough-notation="box" class="font-semibold text-theme-text whitespace-nowrap">end-to-end</span>: memahami kondisi lapangan di kepulauan, merancang jaringan yang stabil, hingga membangun software modern yang cepat diakses.
                 </p>
 
                 <div class="p-4 rounded-2xl bg-theme-card border border-theme-border space-y-2.5">
